@@ -143,7 +143,7 @@ jobs:
           path: |
             _work/build/gen/fx11
             _work/build/gen/dx11_builtins
-          key: dx11-shaders-${{ env.BLUR_FXC_ID }}-${{ hashFiles('code/amax/game/**/*.fx', 'code/amax/game/**/*.vsh', 'code/amax/game/**/*.psh', 'code/amax/game/**/*.h', 'code/amax/game/**/*.jam', 'code/mercury/library/**/*.jam', 'code/mercury/library/graphics/**/*.fx', 'code/mercury/library/graphics/**/*.vsh', 'code/mercury/library/graphics/**/*.psh', 'code/mercury/library/graphics/**/*.h', 'code/mercury/library/graphics/**/*.samplers', 'code/mercury/library/ui/**/*.vsh', 'code/mercury/library/ui/**/*.psh', 'code/mercury/library/ui/**/*.h', 'tools/dx11_fxcompile/*.py', 'tools/dx11_shadercompile/*.py', 'tools/jam2cmake/jamextract.py', 'tools/jam2cmake/cpgen.py', 'cmake/dx11.cmake') }}
+          key: dx11-shaders-${{ env.BLUR_FXC_ID }}-${{ hashFiles('code/amax/game/**/*.fx', 'code/amax/game/**/*.vsh', 'code/amax/game/**/*.psh', 'code/amax/game/**/*.h', 'code/amax/game/**/*.jam', 'code/mercury/library/**/*.jam', 'code/mercury/library/graphics/**/*.fx', 'code/mercury/library/graphics/**/*.vsh', 'code/mercury/library/graphics/**/*.psh', 'code/mercury/library/graphics/**/*.h', 'code/mercury/library/graphics/**/*.samplers', 'code/mercury/library/ui/**/*.vsh', 'code/mercury/library/ui/**/*.psh', 'code/mercury/library/ui/**/*.h', 'code/mercury/library/gamesys/**/*.vsh', 'code/mercury/library/gamesys/**/*.psh', 'code/mercury/library/gamesys/**/*.h', 'tools/dx11_fxcompile/*.py', 'tools/dx11_shadercompile/*.py', 'tools/jam2cmake/jamextract.py', 'tools/jam2cmake/cpgen.py', 'cmake/dx11.cmake') }}
 
       - name: Build Master Amax.exe and fx11
         env:

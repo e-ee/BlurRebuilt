@@ -16,7 +16,12 @@ PS_OUTPUT GetExposure(real4 colour, real alpha)
 	output.colour.rgb = colour.rgb * g_fExposure;
 	
 	#ifndef ADDITIVE
-		output.colour.rgb = sqrt(output.colour.rgb);
+		#if defined(BLUR_DX11)
+			// Preserve retail DX9 rsq/rcp magnitude semantics (T238/T251).
+			output.colour.rgb = sqrt(abs(output.colour.rgb));
+		#else
+			output.colour.rgb = sqrt(output.colour.rgb);
+		#endif
 	#endif
 
 	// need to do alpha premultiply after gamma
@@ -53,7 +58,12 @@ PS_OUTPUT GetExposure(real4 colour, real alpha)
 	output.colour.rgb = colour.rgb * g_fExposure;
 	
 	#ifndef ADDITIVE
-		output.colour.rgb = sqrt(output.colour.rgb);
+		#if defined(BLUR_DX11)
+			// Preserve retail DX9 rsq/rcp magnitude semantics (T238/T251).
+			output.colour.rgb = sqrt(abs(output.colour.rgb));
+		#else
+			output.colour.rgb = sqrt(output.colour.rgb);
+		#endif
 	#endif
 
 	// need to do alpha premultiply after gamma
@@ -74,7 +84,12 @@ PS_OUTPUT GetExposure(real4 colour, real alpha)
 	output.colour.a = GetLuminanceScaled(colour.rgb);
 	output.colour.rgb = colour.rgb * g_fExposure;
 	#ifndef ADDITIVE
-		output.colour.rgb = sqrt(output.colour.rgb);
+		#if defined(BLUR_DX11)
+			// Preserve retail DX9 rsq/rcp magnitude semantics (T238/T251).
+			output.colour.rgb = sqrt(abs(output.colour.rgb));
+		#else
+			output.colour.rgb = sqrt(output.colour.rgb);
+		#endif
 	#endif
 #endif
 

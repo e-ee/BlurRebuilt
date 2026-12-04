@@ -182,6 +182,15 @@ int main(int argc, char *argv[])
 
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPTSTR lpCmdLine, int nCmdShow)
 {
+	// Issue 16: prevent DPI virtualization of the fullscreen popup on Retina displays.
+	// Resolve dynamically to keep the inherited Windows SDK target compatible.
+	typedef BOOL (WINAPI *SetDpiAwareFn)();
+	const HMODULE user32 = GetModuleHandleA("user32.dll");
+	if (user32)
+	{
+		const SetDpiAwareFn setDpiAware = reinterpret_cast<SetDpiAwareFn>(GetProcAddress(user32, "SetProcessDPIAware"));
+		if (setDpiAware) setDpiAware();
+	}
 	// [Blur2PC] Retail names this mutex "BlurMutex" (found via Ghidra on Blur.exe 1.2) and checks
 	// for it before anything else runs; a second instance without this guard starts to a black
 	// screen. Keep the mutex handle open for the process lifetime; the OS closes it on exit.

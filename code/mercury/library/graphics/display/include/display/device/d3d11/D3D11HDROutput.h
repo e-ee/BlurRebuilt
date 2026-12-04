@@ -78,7 +78,8 @@ public:
             _wfopen_s(&m_Log, path, L"w");
         }
         char mode[16] = {}; GetEnvironmentVariableA("BLUR_DX11_HDR", mode, sizeof(mode));
-        m_Float = _stricmp(mode, "off") != 0 && strcmp(mode, "0") != 0;
+        // Issue 16: use the original SDR target path by default. HDR is opt-in.
+        m_Float = _stricmp(mode, "on") == 0 || strcmp(mode, "1") == 0;
         m_Test = Setting("BLUR_DX11_HDR_TEST") == 1;
         m_PeakOverride = Setting("BLUR_DX11_HDR_PEAK_NITS");
         m_WhiteOverride = Setting("BLUR_DX11_HDR_PAPER_WHITE_NITS");

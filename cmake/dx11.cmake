@@ -99,7 +99,10 @@ file(GLOB_RECURSE _dx11_builtin_sources CONFIGURE_DEPENDS
     ${BLUR_TOP}/code/mercury/library/graphics/*.h
     ${BLUR_TOP}/code/mercury/library/ui/*.vsh
     ${BLUR_TOP}/code/mercury/library/ui/*.psh
-    ${BLUR_TOP}/code/mercury/library/ui/*.h)
+    ${BLUR_TOP}/code/mercury/library/ui/*.h
+    ${BLUR_TOP}/code/mercury/library/gamesys/*.vsh
+    ${BLUR_TOP}/code/mercury/library/gamesys/*.psh
+    ${BLUR_TOP}/code/mercury/library/gamesys/*.h)
 add_custom_command(OUTPUT ${_dx11_builtin_manifest}
     COMMAND ${Python3_EXECUTABLE} ${BLUR_TOP}/tools/jam2cmake/jamextract.py
         --top ${BLUR_TOP} --root code/amax/game/jamfile.jam

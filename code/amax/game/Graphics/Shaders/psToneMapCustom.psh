@@ -143,7 +143,8 @@ PS_OUTPUT main(PS_INPUT input)
 
 #ifndef TONEMAP_COMBINE
 	#ifdef BLUR_DX11
-	if (g_BlurHDROutput.x > 0) vColour = max(vColour, 0.0);
+	// Issue 16: avoid negative gamma bases for SDR as well as HDR.
+	vColour = max(vColour, 0.0);
 	#endif
 	vColour	= ApplyGamma(vColour);
 #endif
